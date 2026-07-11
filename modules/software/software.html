@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html">Sales Entry</a>
+    <a href="/modules/inventory/add-inventory.html">Add Inventory</a>
+    <a href="/modules/devices/device-models.html">Device Models</a>
+    <a href="/modules/software/software.html" class="active">Software</a>
+    <a href="/modules/renewal/renewal.html">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html">📊 Data</a>
+</div>
+
+<div class="glass">
+    <h2>💿 Software Management</h2>
+    <p>Add new software or update price</p>
+
+    <div class="row">
+        <div>
+            <label>Software Name *</label>
+            <input id="softwareName" placeholder="e.g. Navigation Pro">
+        </div>
+        <div>
+            <label>Price</label>
+            <input id="softwarePrice" placeholder="Price" type="number" step="0.01">
+        </div>
+    </div>
+
+    <button class="btn btn-info" onclick="saveSoftware()">💾 Save Software</button>
+    <div id="msg" class="msg"></div>
+
+    <h3>Existing Software</h3>
+    <div id="softwareList"><p style="color:rgba(255,255,255,0.4);">Loading...</p></div>
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="/modules/software/software.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Inventory — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .mode-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .mode-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .mode-tab.active {
+            background: rgba(102,126,234,0.15);
+            border-color: rgba(102,126,234,0.3);
+            color: #667eea;
+        }
+        .mode-tab:hover {
+            background: rgba(255,255,255,0.06);
+        }
+        .mode-panel { display: none; }
+        .mode-panel.active { display: block; }
+
+        .queue-list {
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .queue-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+        .queue-item .q-imei { color: #fff; font-weight: 600; }
+        .queue-item .q-model { color: rgba(255,255,255,0.4); font-size: 11px; }
+        .queue-item .q-remove {
+            background: rgba(255,68,68,0.2);
+            border: none;
+            color: #ff6b6b;
+            border-radius: 6px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        .queue-item .q-remove:hover { background: rgba(255,68,68,0.4); }
+        .queue-count {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html">Sales Entry</a>
+    <a href="/modules/inventory/add-inventory.html" class="active">Add Inventory</a>
+    <a href="/modules/devices/device-models.html">Device Models</a>
+    <a href="/modules/software/software.html">Software</a>
+    <a href="/modules/renewal/renewal.html">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html">📊 Data</a>
+</div>
+
+<div class="glass">
+    <h2>📦 Add Inventory</h2>
+
+    <div class="mode-tabs">
+        <div class="mode-tab active" onclick="switchMode('single',this)">📱 Single</div>
+        <div class="mode-tab" onclick="switchMode('bulk',this)">📋 Bulk CSV</div>
+        <div class="mode-tab" onclick="switchMode('multi',this)">📸 Multi-Scan</div>
+    </div>
+
+    <!-- ===== SINGLE MODE ===== -->
+    <div id="mode-single" class="mode-panel active">
+        <div class="row">
+            <div>
+                <label>Device Model *</label>
+                <select id="deviceModel"><option value="">— Select Model —</option></select>
+            </div>
+            <div>
+                <label>Supplier</label>
+                <input id="supplier" placeholder="Supplier name">
+            </div>
+        </div>
+        <label>IMEI * <span class="auto-badge">(scan or type)</span></label>
+        <div class="scan-row">
+            <input id="imei" placeholder="Scan or type IMEI number" autofocus>
+            <button class="scan-btn" id="scanBtn" onclick="toggleScanner()">📷</button>
+        </div>
+        <div id="scannerContainer" class="scanner-container"><div id="reader"></div></div>
+        <div class="row">
+            <div>
+                <label>Purchase Price</label>
+                <input id="purchasePrice" placeholder="Price" type="number" step="0.01">
+            </div>
+            <div>
+                <label>Date <span class="auto-badge">(auto)</span></label>
+                <input id="purchaseDate" type="date" readonly>
+            </div>
+        </div>
+        <button class="btn btn-success" onclick="addInventory()">➕ Add to Inventory</button>
+        <div id="msg" class="msg"></div>
+    </div>
+
+    <!-- ===== BULK CSV MODE ===== -->
+    <div id="mode-bulk" class="mode-panel">
+        <p>Upload a CSV file with columns:</p>
+        <p style="font-size:11px;color:rgba(255,255,255,0.4);word-break:break-all;">
+            <code>device_model, imei, supplier, purchase_price</code>
+        </p>
+        <input id="csvfile" type="file" accept=".csv">
+        <button class="btn btn-warning" onclick="bulkImportInventory()">📤 Upload & Import CSV</button>
+        <div id="bulkMsg" class="msg"></div>
+    </div>
+
+    <!-- ===== MULTI-SCAN MODE ===== -->
+    <div id="mode-multi" class="mode-panel">
+        <p>Quick-scan multiple IMEIs. Select model, then scan repeatedly.</p>
+        <div class="row">
+            <div>
+                <label>Device Model *</label>
+                <select id="multiModel"><option value="">— Select Model —</option></select>
+            </div>
+            <div>
+                <label>Supplier</label>
+                <input id="multiSupplier" placeholder="Supplier">
+            </div>
+        </div>
+        <label>Scan IMEI</label>
+        <div class="scan-row">
+            <input id="multiImei" placeholder="Scan IMEI..." autofocus>
+            <button class="scan-btn" onclick="addToQueue()" style="background:linear-gradient(135deg,#667eea,#764ba2)!important;" title="Add to queue">➕</button>
+            <button class="scan-btn" id="multiScanBtn" onclick="toggleMultiScanner()" title="Scan QR/Barcode">📷</button>
+        </div>
+        <div id="multiScannerContainer" class="scanner-container"><div id="multiReader"></div></div>
+        <div id="queueList" class="queue-list"></div>
+        <div class="queue-count" id="queueCount">0 items in queue</div>
+        <button class="btn btn-success" onclick="submitQueue()" id="submitQueueBtn" style="display:none;">📦 Submit All (0)</button>
+    </div>
+
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="/modules/inventory/add-inventory.js"></script>
+</body>
+</html>

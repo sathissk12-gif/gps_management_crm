@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renewal Alerts — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* ===== Alert Specific Premium Styles ===== */
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header-section h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .header-section p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Premium Count Cards */
+        .counts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .count-card {
+            padding: 20px 16px;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .count-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .count-card:hover::before {
+            opacity: 1;
+        }
+
+        .count-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .count-card .num {
+            font-size: 32px;
+            font-weight: 800;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .count-card .label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .count-card .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .c-5 { background: linear-gradient(135deg, rgba(56,239,125,0.12), rgba(56,239,125,0.04)); color: #38ef7d; border-color: rgba(56,239,125,0.2); }
+        .c-3 { background: linear-gradient(135deg, rgba(242,153,74,0.12), rgba(242,153,74,0.04)); color: #f2c94c; border-color: rgba(242,153,74,0.2); }
+        .c-1 { background: linear-gradient(135deg, rgba(255,107,107,0.12), rgba(255,107,107,0.04)); color: #ff6b6b; border-color: rgba(255,107,107,0.2); }
+        .c-today { background: linear-gradient(135deg, rgba(255,68,68,0.15), rgba(255,68,68,0.05)); color: #ff4444; border-color: rgba(255,68,68,0.25); }
+        .c-grace { background: linear-gradient(135deg, rgba(102,126,234,0.12), rgba(102,126,234,0.04)); color: #667eea; border-color: rgba(102,126,234,0.2); }
+        .c-over { background: linear-gradient(135deg, rgba(255,68,68,0.2), rgba(255,68,68,0.08)); color: #ff4444; border-color: rgba(255,68,68,0.3); }
+
+        /* Premium Alert Sections */
+        .alert-section {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s;
+        }
+
+        .alert-section:hover {
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .alert-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .alert-section-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-section-header .count-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Timeline Alert Cards */
+        .alert-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .alert-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateX(4px);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        /* Left accent colors for each urgency level */
+        .alert-5 .alert-card::before { background: #38ef7d; }
+        .alert-3 .alert-card::before { background: #f2c94c; }
+        .alert-1 .alert-card::before { background: #ff6b6b; }
+        .alert-today .alert-card::before { background: #ff4444; }
+        .alert-grace .alert-card::before { background: #667eea; }
+        .alert-over .alert-card::before { background: #ff1744; }
+
+        .alert-card .info {
+            flex: 1;
+            min-width: 220px;
+            padding-left: 8px;
+        }
+
+        .alert-card .info .name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+        }
+
+        .alert-card .info .details {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+
+        .alert-card .info .details span {
+            display: inline-block;
+            margin-right: 12px;
+        }
+
+        .alert-card .info .meta {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .alert-card .info .meta .tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .alert-card .info .meta .tag.amount {
+            background: rgba(56,239,125,0.1);
+            color: #38ef7d;
+        }
+
+        .alert-card .info .meta .tag.expiry {
+            background: rgba(255,107,107,0.1);
+            color: #ff6b6b;
+        }
+
+        /* Urgency progress bar */
+        .urgency-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.06);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .urgency-bar .fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .urgency-5 .fill { background: linear-gradient(90deg, #38ef7d, #11998e); }
+        .urgency-3 .fill { background: linear-gradient(90deg, #f2c94c, #f2994a); }
+        .urgency-1 .fill { background: linear-gradient(90deg, #ff6b6b, #ff4444); }
+        .urgency-today .fill { background: linear-gradient(90deg, #ff4444, #ff1744); }
+        .urgency-grace .fill { background: linear-gradient(90deg, #667eea, #764ba2); }
+        .urgency-over .fill { background: linear-gradient(90deg, #ff1744, #d50000); }
+
+        .alert-card .actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .wa-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.2);
+        }
+
+        .wa-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37,211,102,0.3);
+        }
+
+        .wa-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-state .icon {
+            font-size: 60px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .empty-state p {
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+
+        /* Refresh button */
+        .refresh-bar {
+            text-align: right;
+            margin-bottom: 16px;
+        }
+
+        .refresh-btn {
+            padding: 8px 18px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .refresh-btn.spinning svg {
+            animation: spin 0.8s linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .counts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .count-card { padding: 14px 10px; }
+            .count-card .num { font-size: 24px; }
+            .alert-card { flex-direction: column; align-items: stretch; }
+            .alert-card .actions { justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html">Sales Entry</a>
+    <a href="/modules/inventory/add-inventory.html">Add Inventory</a>
+    <a href="/modules/devices/device-models.html">Device Models</a>
+    <a href="/modules/software/software.html">Software</a>
+    <a href="/modules/renewal/renewal.html">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html" class="active">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html">📊 Data</a>
+</div>
+
+<div class="glass glass-wide">
+    <div class="header-section">
+        <h2>🔔 Renewal Alerts</h2>
+        <p>Track renewals at a glance & send WhatsApp reminders</p>
+    </div>
+
+    <div class="refresh-bar">
+        <button class="refresh-btn" onclick="loadAlerts()" id="refreshBtn">⟳ Refresh</button>
+    </div>
+
+    <div id="counts" class="counts"></div>
+    <div id="sections"></div>
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="/modules/renewal/renewal-alerts.js"></script>
+</body>
+</html>

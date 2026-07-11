@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .login-box {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .login-box .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .login-box h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .login-box p {
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .login-box .glass {
+            text-align: left;
+        }
+        .login-box .error-msg {
+            color: #ff6b6b;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        .login-box .hint {
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <div class="logo">📡</div>
+    <h1>GPS MANAGEMENT CRM</h1>
+    <p>Sales, Inventory & Renewal Management</p>
+
+    <div class="glass">
+        <h2 style="text-align:center;margin-bottom:20px;">🔐 Login</h2>
+
+        <label>Username</label>
+        <input id="username" placeholder="Enter username" autofocus>
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password">
+
+        <button class="btn btn-primary" onclick="handleLogin()">🚀 Sign In</button>
+
+        <div id="loginError" class="error-msg">❌ Invalid credentials</div>
+
+        <div class="hint">Default: admin / admin123</div>
+    </div>
+</div>
+
+<script src="/modules/auth/login.js"></script>
+</body>
+</html>

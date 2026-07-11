@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Grid — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .grid-toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .grid-toolbar select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .grid-toolbar select:focus {
+            border-color: #667eea;
+        }
+        .grid-toolbar .row-count {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            white-space: nowrap;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 550px;
+            overflow-y: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(30,27,75,0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255,255,255,0.7);
+            border-bottom: 2px solid rgba(102,126,234,0.3);
+            white-space: nowrap;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.8);
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+        .del-btn {
+            padding: 4px 10px;
+            background: rgba(255,68,68,0.2);
+            border: none;
+            border-radius: 6px;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .del-btn:hover {
+            background: rgba(255,68,68,0.4);
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255,255,255,0.4);
+        }
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255,255,255,0.3);
+            font-size: 14px;
+        }
+        .id-cell {
+            color: rgba(102,126,234,0.8);
+            font-weight: 700;
+            font-size: 11px;
+        }
+        .glass-wide {
+            max-width: 1200px;
+        }
+        @media (max-width: 600px) {
+            .grid-toolbar { flex-direction: column; }
+            .grid-toolbar select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html">Sales</a>
+    <a href="/modules/inventory/add-inventory.html">Inventory</a>
+    <a href="/modules/devices/device-models.html">Models</a>
+    <a href="/modules/software/software.html">Software</a>
+    <a href="/modules/renewal/renewal.html">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html" class="active">📊 Data</a>
+</div>
+
+<div class="glass glass-wide">
+    <h2>📊 Database Manager</h2>
+
+    <div class="grid-toolbar">
+        <select id="tableSelect" onchange="loadTableData()">
+            <option value="">— Select a table —</option>
+        </select>
+        <span class="row-count" id="rowCount"></span>
+        <button class="refresh-btn" onclick="loadTables()" style="padding:10px 20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.6);cursor:pointer;">⟳ Refresh</button>
+    </div>
+
+    <div id="tableData" class="table-wrap">
+        <div class="loading">Select a table to view data</div>
+    </div>
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="/modules/data-grid/data-grid.js"></script>
+</body>
+</html>

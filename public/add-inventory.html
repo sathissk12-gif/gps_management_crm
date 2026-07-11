@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Inventory</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+            padding:30px;
+        }
+
+        .nav{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .nav a{
+            display:inline-block;
+            padding:10px 25px;
+            margin:0 5px;
+            background:#ddd;
+            color:#333;
+            text-decoration:none;
+            border-radius:5px;
+            font-weight:bold;
+        }
+
+        .nav a.active{
+            background:#007bff;
+            color:white;
+        }
+
+        .box{
+            width:520px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+        }
+
+        .row{
+            display:flex;
+            gap:10px;
+        }
+
+        .row > div{
+            flex:1;
+        }
+
+        label{
+            display:block;
+            margin-top:12px;
+            font-weight:bold;
+            font-size:13px;
+            color:#555;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:6px;
+            box-sizing:border-box;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        input:focus,select:focus{
+            border-color:#007bff;
+            outline:none;
+        }
+
+        .scan-row{
+            display:flex;
+            gap:8px;
+            align-items:center;
+            margin-top:6px;
+        }
+
+        .scan-row input{
+            flex:1;
+            margin-top:0;
+        }
+
+        .scan-btn{
+            width:44px;
+            height:44px;
+            margin-top:0;
+            padding:0;
+            font-size:20px;
+            background:#17a2b8;
+            color:white;
+            border:none;
+            border-radius:50%;
+            cursor:pointer;
+            flex-shrink:0;
+            line-height:44px;
+            text-align:center;
+        }
+
+        .scan-btn.active{
+            background:#dc3545;
+        }
+
+        .scan-btn:hover{
+            opacity:0.85;
+        }
+
+        .scanner-container{
+            display:none;
+            margin-top:10px;
+            border-radius:8px;
+            overflow:hidden;
+            border:2px solid #17a2b8;
+        }
+
+        .scanner-container video{
+            width:100%;
+            display:block;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:18px;
+            background:#28a745;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:bold;
+        }
+
+        button:hover{
+            background:#218838;
+        }
+
+        .msg{
+            padding:12px;
+            border-radius:5px;
+            margin-top:15px;
+            display:none;
+            font-weight:bold;
+        }
+
+        .msg.success{
+            background:#d4edda;
+            color:#155724;
+            display:block;
+        }
+
+        .msg.error{
+            background:#f8d7da;
+            color:#721c24;
+            display:block;
+        }
+
+        .auto-badge{
+            font-size:11px;
+            color:#999;
+            font-weight:normal;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/">Sales Entry</a>
+    <a href="/add-inventory.html" class="active">Add Inventory</a>
+    <a href="/device-models.html">Device Models</a>
+    <a href="/software.html">Software</a>
+    <a href="/renewal.html">Renewal Entry</a>
+    <a href="/renewal-update.html">Renewal Search & Update</a>
+    <a href="/renewal-alerts.html">Renewal Alerts</a>
+</div>
+
+<div class="box">
+
+    <h2>📦 Add Inventory</h2>
+
+    <div class="row">
+        <div>
+            <label>Device Model *</label>
+            <select id="deviceModel">
+                <option value="">-- Select Model --</option>
+            </select>
+        </div>
+        <div>
+            <label>Supplier</label>
+            <input id="supplier" placeholder="Supplier name">
+        </div>
+    </div>
+
+    <label>IMEI * <span class="auto-badge">(scan camera or type)</span></label>
+    <div class="scan-row">
+        <input id="imei" placeholder="Scan or type IMEI number" autofocus>
+        <button class="scan-btn" id="scanBtn" onclick="toggleScanner()" title="Scan QR/Barcode">📷</button>
+    </div>
+
+    <div id="scannerContainer" class="scanner-container">
+        <div id="reader"></div>
+    </div>
+
+    <div class="row">
+        <div>
+            <label>Purchase Price</label>
+            <input id="purchasePrice" placeholder="Purchase price" type="number" step="0.01">
+        </div>
+        <div>
+            <label>Purchase Date <span class="auto-badge">(auto: today)</span></label>
+            <input id="purchaseDate" type="date" readonly style="background:#f9f9f9;color:#666;">
+        </div>
+    </div>
+
+    <button onclick="addInventory()">
+        ➕ Add to Inventory
+    </button>
+
+    <div id="msg" class="msg"></div>
+
+</div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="/js/add-inventory.js"></script>
+
+</body>
+
+</html>

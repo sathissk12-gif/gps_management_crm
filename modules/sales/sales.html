@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Entry — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html" class="active">Sales Entry</a>
+    <a href="/modules/inventory/add-inventory.html">Add Inventory</a>
+    <a href="/modules/devices/device-models.html">Device Models</a>
+    <a href="/modules/software/software.html">Software</a>
+    <a href="/modules/renewal/renewal.html">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html">📊 Data</a>
+</div>
+
+<div class="glass">
+    <h2>🛒 Sales Entry</h2>
+
+    <label>Customer</label>
+    <div class="customer-row">
+        <div class="input-wrap">
+            <input id="customerSearch" placeholder="Type customer name..." autocomplete="off">
+            <div id="customerList" class="autocomplete-list"></div>
+        </div>
+        <button class="add-btn" onclick="openCustomerModal()">+</button>
+    </div>
+    <div id="selectedCustomer" class="selected-customer">
+        <button class="clear-btn" onclick="clearCustomer()">✕</button>
+        <strong id="selectedCustomerName"></strong>
+        <span id="selectedCustomerInfo" style="color:rgba(255,255,255,0.5);"></span>
+    </div>
+
+    <label>Vehicle Number</label>
+    <input id="vehicle" placeholder="Vehicle Number">
+
+    <label>IMEI</label>
+    <div style="position:relative;">
+        <input id="imei" placeholder="IMEI">
+        <span id="imeiStatus" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;display:none;pointer-events:none;"></span>
+    </div>
+
+    <label>MSISDN Number</label>
+    <input id="msisdn" placeholder="MSISDN Number">
+
+    <label>Software</label>
+    <select id="software"><option value="">— Select Software —</option></select>
+
+    <label>Relay</label>
+    <select id="relay"><option value="">— Select Relay —</option><option value="Yes">Yes</option><option value="No">No</option></select>
+
+    <label>Selling Price</label>
+    <input id="selling_price" placeholder="Selling Price" type="number" step="0.01">
+
+    <label>Discount</label>
+    <input id="discount" placeholder="Discount" type="number" step="0.01">
+
+    <label>Received Amount</label>
+    <input id="received_amount" placeholder="Received Amount" type="number" step="0.01">
+
+    <label>Payment Mode</label>
+    <select id="payment_mode"><option>Cash</option><option>UPI</option><option>Bank</option><option>Card</option></select>
+
+    <button class="btn btn-primary" onclick="saveSale()">💾 Save Sale</button>
+</div>
+
+<!-- Customer Modal -->
+<div id="customerModal" class="modal-overlay">
+    <div class="modal">
+        <button class="close-btn" onclick="closeCustomerModal()">✕</button>
+        <h3>Add New Customer</h3>
+        <label>Customer Name *</label>
+        <input id="newCustomerName" placeholder="Customer Name">
+        <label>Mobile Number</label>
+        <input id="newCustomerMobile" placeholder="Mobile Number">
+        <label>Location</label>
+        <input id="newCustomerLocation" placeholder="Location">
+        <button class="btn btn-success" onclick="saveNewCustomer()">💾 Save Customer</button>
+    </div>
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="/modules/sales/sales.js"></script>
+</body>
+</html>

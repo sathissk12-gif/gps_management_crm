@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Entry</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+            padding:30px;
+        }
+
+        .nav{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .nav a{
+            display:inline-block;
+            padding:10px 25px;
+            margin:0 5px;
+            background:#ddd;
+            color:#333;
+            text-decoration:none;
+            border-radius:5px;
+            font-weight:bold;
+        }
+
+        .nav a.active{
+            background:#007bff;
+            color:white;
+        }
+
+        .box{
+            width:480px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:8px;
+            box-sizing:border-box;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        /* Customer field row */
+        .customer-row{
+            display:flex;
+            gap:8px;
+            align-items:center;
+            margin-top:8px;
+        }
+
+        .customer-row .input-wrap{
+            flex:1;
+            position:relative;
+        }
+
+        .customer-row .input-wrap input{
+            margin-top:0;
+        }
+
+        .customer-row .add-btn{
+            width:44px;
+            height:44px;
+            margin-top:0;
+            padding:0;
+            font-size:24px;
+            font-weight:bold;
+            background:#28a745;
+            border-radius:50%;
+            flex-shrink:0;
+            line-height:44px;
+            text-align:center;
+        }
+
+        .customer-row .add-btn:hover{
+            background:#218838;
+        }
+
+        /* Autocomplete dropdown */
+        .autocomplete-list{
+            position:absolute;
+            top:100%;
+            left:0;
+            right:0;
+            background:white;
+            border:1px solid #ccc;
+            border-top:none;
+            max-height:180px;
+            overflow-y:auto;
+            z-index:1000;
+            display:none;
+            border-radius:0 0 5px 5px;
+        }
+
+        .autocomplete-list .item{
+            padding:10px 12px;
+            cursor:pointer;
+            border-bottom:1px solid #eee;
+            font-size:14px;
+        }
+
+        .autocomplete-list .item:hover{
+            background:#007bff;
+            color:white;
+        }
+
+        .autocomplete-list .item .muted{
+            font-size:12px;
+            color:#999;
+        }
+
+        .autocomplete-list .item:hover .muted{
+            color:#ddd;
+        }
+
+        .selected-customer{
+            background:#e8f5e9;
+            padding:10px 12px;
+            border-radius:5px;
+            margin-top:8px;
+            font-size:14px;
+            display:none;
+        }
+
+        .selected-customer strong{
+            color:#2e7d32;
+        }
+
+        .selected-customer .clear-btn{
+            float:right;
+            background:#ff4444;
+            color:white;
+            border:none;
+            border-radius:50%;
+            width:22px;
+            height:22px;
+            cursor:pointer;
+            font-size:14px;
+            line-height:22px;
+            text-align:center;
+            padding:0;
+            margin-top:0;
+        }
+
+        /* Modal */
+        .modal-overlay{
+            display:none;
+            position:fixed;
+            top:0; left:0; right:0; bottom:0;
+            background:rgba(0,0,0,0.5);
+            z-index:2000;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .modal-overlay.active{
+            display:flex;
+        }
+
+        .modal{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            width:400px;
+            max-width:90%;
+        }
+
+        .modal h3{
+            margin-top:0;
+        }
+
+        .modal .close-btn{
+            float:right;
+            background:#ff4444;
+            color:white;
+            border:none;
+            border-radius:50%;
+            width:30px;
+            height:30px;
+            cursor:pointer;
+            font-size:18px;
+        }
+
+        .modal .save-customer-btn{
+            background:#28a745;
+        }
+
+        .modal .save-customer-btn:hover{
+            background:#218838;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/" class="active">Sales Entry</a>
+    <a href="/add-inventory.html">Add Inventory</a>
+    <a href="/device-models.html">Device Models</a>
+    <a href="/software.html">Software</a>
+    <a href="/renewal.html">Renewal Entry</a>
+    <a href="/renewal-update.html">Renewal Search & Update</a>
+    <a href="/renewal-alerts.html">Renewal Alerts</a>
+</div>
+
+<div class="box">
+
+<h2>Sales Entry</h2>
+
+<!-- Customer Autocomplete -->
+<label style="font-weight:bold;font-size:13px;color:#555;margin-top:10px;display:block;">Customer</label>
+<div class="customer-row">
+    <div class="input-wrap">
+        <input id="customerSearch" placeholder="Type customer name..." autocomplete="off">
+        <div id="customerList" class="autocomplete-list"></div>
+    </div>
+    <button class="add-btn" onclick="openCustomerModal()" title="Add new customer">+</button>
+</div>
+
+<div id="selectedCustomer" class="selected-customer">
+    <button class="clear-btn" onclick="clearCustomer()">✕</button>
+    <strong id="selectedCustomerName"></strong>
+    <span id="selectedCustomerInfo" style="color:#666;"></span>
+</div>
+
+<input id="vehicle" placeholder="Vehicle Number">
+
+<div style="position:relative;">
+    <input id="imei" placeholder="IMEI">
+    <span id="imeiStatus" style="
+        position:absolute; right:8px; top:50%; transform:translateY(-50%);
+        font-size:12px; font-weight:bold; padding:2px 8px; border-radius:4px;
+        display:none; pointer-events:none;
+    "></span>
+</div>
+
+<input id="msisdn" placeholder="MSISDN Number">
+
+<select id="software">
+    <option value="">-- Select Software --</option>
+</select>
+
+<select id="relay">
+    <option value="">-- Select Relay --</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+</select>
+
+<input id="selling_price" placeholder="Selling Price">
+
+<input id="discount" placeholder="Discount">
+
+<input id="received_amount" placeholder="Received Amount">
+
+<select id="payment_mode">
+    <option>Cash</option>
+    <option>UPI</option>
+    <option>Bank</option>
+    <option>Card</option>
+</select>
+
+<button onclick="saveSale()">
+Save
+</button>
+
+</div>
+
+<!-- Add Customer Modal -->
+<div id="customerModal" class="modal-overlay">
+    <div class="modal">
+        <button class="close-btn" onclick="closeCustomerModal()">✕</button>
+        <h3>Add New Customer</h3>
+
+        <label>Customer Name *</label>
+        <input id="newCustomerName" placeholder="Customer Name">
+
+        <label>Mobile Number</label>
+        <input id="newCustomerMobile" placeholder="Mobile Number">
+
+        <label>Location</label>
+        <input id="newCustomerLocation" placeholder="Location">
+
+        <button class="save-customer-btn" onclick="saveNewCustomer()">Save Customer</button>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renewal Entry — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html">Sales Entry</a>
+    <a href="/modules/inventory/add-inventory.html">Add Inventory</a>
+    <a href="/modules/devices/device-models.html">Device Models</a>
+    <a href="/modules/software/software.html">Software</a>
+    <a href="/modules/renewal/renewal.html" class="active">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html">📊 Data</a>
+</div>
+
+<div class="glass">
+    <h2>🔄 Renewal Entry</h2>
+    <div class="row">
+        <div><label>Vehicle No</label><input id="vehicle_no" placeholder="Vehicle Number"></div>
+        <div><label>IMEI</label><input id="imei" placeholder="IMEI"></div>
+    </div>
+    <div class="row">
+        <div><label>MSISDN</label><input id="msisdn" placeholder="MSISDN"></div>
+        <div><label>Customer Name</label><input id="customer_name" placeholder="Customer Name"></div>
+    </div>
+    <div class="row">
+        <div><label>Mobile Number</label><input id="mobile_number" placeholder="Mobile"></div>
+        <div><label>Valid From</label><input id="valid_from" type="date"></div>
+    </div>
+    <div class="row">
+        <div><label>Valid To</label><input id="valid_to" type="date"></div>
+        <div><label>Renewal Status</label><select id="renewal_status"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+    </div>
+    <div class="row">
+        <div><label>Actual Price</label><input id="actual_price" type="number" step="0.01"></div>
+        <div><label>Received</label><input id="received_amount" type="number" step="0.01"></div>
+    </div>
+    <div class="row">
+        <div><label>Balance</label><input id="balance_amount" type="number" step="0.01"></div>
+        <div><label>Payment Mode</label><select id="payment_mode"><option>Cash</option><option>UPI</option><option>Bank</option></select></div>
+    </div>
+    <label>Remarks</label>
+    <textarea id="remarks" placeholder="Remarks (optional)"></textarea>
+    <button class="btn btn-success" onclick="saveRenewal()">💾 Save Renewal</button>
+</div>
+
+<div class="glass">
+    <h2>📤 Bulk Import (CSV)</h2>
+    <p>Upload CSV: <code style="font-size:11px;color:rgba(255,255,255,0.5);">vehicle_no, imei, msisdn, customer_name, mobile_number, valid_from, valid_to, renewal_status, actual_price, received_amount, balance_amount, payment_mode, remarks</code></p>
+    <input id="csvfile" type="file" accept=".csv">
+    <button class="btn btn-warning" onclick="bulkImportRenewal()">📤 Upload CSV</button>
+    <div id="bulkResult" style="margin-top:15px;padding:12px;border-radius:12px;display:none;"></div>
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="/modules/renewal/renewal.js"></script>
+</body>
+</html>

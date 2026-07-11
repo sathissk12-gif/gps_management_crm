@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renewal Search — GPS MANAGEMENT CRM</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="nav">
+    <a href="/modules/sales/sales.html">Sales Entry</a>
+    <a href="/modules/inventory/add-inventory.html">Add Inventory</a>
+    <a href="/modules/devices/device-models.html">Device Models</a>
+    <a href="/modules/software/software.html">Software</a>
+    <a href="/modules/renewal/renewal.html">Renewal</a>
+    <a href="/modules/renewal/renewal-update.html" class="active">Search</a>
+    <a href="/modules/renewal/renewal-alerts.html">Alerts</a>
+    <a href="/modules/data-grid/data-grid.html">📊 Data</a>
+</div>
+
+<div class="glass glass-wide">
+    <h2>🔍 Search Renewal</h2>
+    <div class="search-row">
+        <input id="searchKeyword" placeholder="Search by Vehicle No / IMEI / MSISDN..." autofocus>
+        <button onclick="searchRenewal()">Search</button>
+    </div>
+    <div id="message" class="msg"></div>
+    <div id="resultArea"></div>
+</div>
+
+<script src="/modules/auth/auth-check.js"></script>
+<script src="/modules/renewal/renewal-update.js"></script>
+</body>
+</html>
